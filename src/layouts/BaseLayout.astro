@@ -1,0 +1,181 @@
+---
+import { business } from '../data/business';
+import { locations } from '../data/locations';
+import '../styles/global.css';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonical?: string;
+  noindex?: boolean;
+}
+
+const {
+  title       = `${business.name} · ${business.tagline}`,
+  description = business.description,
+  image       = '/og-image.svg',
+  canonical,
+  noindex = false,
+} = Astro.props;
+
+const siteUrl     = 'https://dakitos.es';
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, siteUrl).toString();
+const ogImage      = new URL(image, siteUrl).toString();
+
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FoodEstablishment',
+  '@id': `${siteUrl}/#organization`,
+  name: business.name,
+  alternateName: 'Dakitos Madrid',
+  description: business.description,
+  url: siteUrl,
+  logo: `${siteUrl}/dakitos-logo.png`,
+  image: [`${siteUrl}/dakitos-logo.png`, `${siteUrl}/dakitos-logo-square.jpg`],
+  sameAs: [business.social.instagram, business.social.tiktok],
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: business.rating.score,
+    reviewCount: business.rating.count,
+    bestRating: 5,
+    worstRating: 1,
+  },
+};
+
+const branchJsonLd = locations.map(loc => ({
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  '@id': `${siteUrl}/#${loc.id}`,
+  name: loc.name,
+  description: `${business.name} en ${loc.region}. ${business.description}`,
+  url: `${siteUrl}/#${loc.id}`,
+  telephone: loc.phone,
+  branchOf: { '@id': `${siteUrl}/#organization` },
+  parentOrganization: { '@id': `${siteUrl}/#organization` },
+  image: `${siteUrl}/dakitos-logo.png`,
+  logo: `${siteUrl}/dakitos-logo.png`,
+  priceRange: '€€',
+  servesCuisine: ['Venezuelan', 'Latin American', 'South American'],
+  acceptsReservations: 'True',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: loc.address.street,
+    addressLocality: loc.address.city,
+    addressRegion: loc.id === 'petrer' ? 'Comunidad Valenciana' : 'Comunidad de Madrid',
+    postalCode: loc.address.postalCode,
+    addressCountry: 'ES',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: loc.address.coordinates.lat,
+    longitude: loc.address.coordinates.lng,
+  },
+  hasMenu: `${siteUrl}/#menu`,
+  paymentAccepted: 'Cash, Credit Card',
+  currenciesAccepted: 'EUR',
+}));
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: siteUrl },
+  ],
+};
+---
+<!DOCTYPE html>
+<html lang="es-ES" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"      content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="generator"     content={Astro.generator} />
+  <meta name="theme-color"   content="#f5b724" />
+  <meta name="color-scheme"  content="light" />
+  <meta name="format-detection" content="telephone=yes" />
+
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="keywords"    content="comida venezolana Madrid, restaurante venezolano Madrid, cachapas Madrid, arepas Madrid, empanadas venezolanas, tequeños, pabellón criollo, Latina Madrid, Lucero, Dakitos" />
+  <meta name="author"      content={business.name} />
+  <meta name="robots"      content={noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large,max-snippet:-1'} />
+  <link rel="canonical"    href={canonicalUrl} />
+
+  <link rel="icon"          href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/dakitos-logo-square.jpg" />
+  <link rel="manifest"      href="/site.webmanifest" />
+
+  <meta property="og:type"           content="restaurant.restaurant" />
+  <meta property="og:site_name"      content={business.name} />
+  <meta property="og:title"          content={title} />
+  <meta property="og:description"    content={description} />
+  <meta property="og:url"            content={canonicalUrl} />
+  <meta property="og:image"          content={ogImage} />
+  <meta property="og:image:width"    content="1200" />
+  <meta property="og:image:height"   content="630" />
+  <meta property="og:image:alt"      content={`Logo de ${business.name} - ${business.tagline}`} />
+  <meta property="og:locale"         content="es_ES" />
+  <meta property="restaurant:contact_info:street_address" content={business.address.street} />
+  <meta property="restaurant:contact_info:locality"        content={business.address.city} />
+  <meta property="restaurant:contact_info:country_name"    content={business.address.country} />
+  <meta property="restaurant:contact_info:phone_number"    content={business.phone} />
+
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image"       content={ogImage} />
+
+  <meta name="geo.region"      content="ES-MD" />
+  <meta name="geo.placename"   content="Madrid" />
+  <meta name="geo.position"    content={`${business.address.coordinates.lat};${business.address.coordinates.lng}`} />
+  <meta name="ICBM"            content={`${business.address.coordinates.lat}, ${business.address.coordinates.lng}`} />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Pacifico&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Pacifico&display=swap" />
+
+  <script type="application/ld+json" set:html={JSON.stringify(organizationJsonLd)} is:inline />
+  {branchJsonLd.map(b => (
+    <script type="application/ld+json" set:html={JSON.stringify(b)} is:inline />
+  ))}
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} is:inline />
+</head>
+
+<body class="bg-cream-50 text-ink-900 font-sans antialiased selection:bg-dakitos-300 selection:text-ink-900">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:bg-dakitos-500 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:z-50">
+    Saltar al contenido principal
+  </a>
+
+  <slot />
+
+  <script>
+    // Progressive reveal: only hide+animate when JS + IntersectionObserver work.
+    // Without this class, content stays visible (SEO + no-JS friendly).
+    if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('reveal-ready');
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.05, rootMargin: '0px 0px -10% 0px' }
+      );
+      const targets = document.querySelectorAll('[data-reveal]');
+      targets.forEach(el => observer.observe(el));
+
+      // Safety net: if for any reason an element doesn't get the in-view class
+      // within 4s of load, reveal everything remaining.
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          document.querySelectorAll('[data-reveal]:not(.in-view)').forEach(el => el.classList.add('in-view'));
+        }, 4000);
+      });
+    }
+  </script>
+</body>
+</html>

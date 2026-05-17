@@ -1,0 +1,58 @@
+export const business = {
+  name: 'Dakitos',
+  tagline: 'Auténtica comida venezolana en Madrid',
+  slogan: 'Sabor criollo, elaborado al momento',
+  description:
+    'Dakitos es el referente de la cocina venezolana en Madrid. Cachapas, arepas, empanadas, tequeños y pabellón criollo elaborados al momento con recetas tradicionales y los mejores ingredientes.',
+  longDescription:
+    'En Dakitos llevamos el verdadero sabor de Venezuela al corazón de Madrid. Cada plato se prepara con cariño, recetas heredadas y la pasión de quien cocina para su familia. Desde la cachapa más esponjosa hasta el pabellón más auténtico, descubre por qué somos el rincón venezolano favorito de los madrileños.',
+  phone: '+34 672 20 11 33',
+  phoneFormatted: '672 20 11 33',
+  email: 'hola@dakitos.es',
+  address: {
+    street: 'Calle de las Higueras, 59',
+    neighborhood: 'Lucero',
+    district: 'Latina',
+    city: 'Madrid',
+    postalCode: '28047',
+    country: 'España',
+    full: 'Calle de las Higueras, 59, Lucero, 28047 Madrid',
+    coordinates: {
+      lat: 40.3955,
+      lng: -3.7497,
+    },
+    mapsUrl: 'https://maps.google.com/?q=Calle+de+las+Higueras+59+Madrid',
+  },
+  hours: [
+    { day: 'Lunes',     hours: '10:00 – 16:00 · 20:00 – 23:00' },
+    { day: 'Martes',    hours: 'Cerrado',                        closed: true },
+    { day: 'Miércoles', hours: '10:00 – 16:00 · 20:00 – 23:00' },
+    { day: 'Jueves',    hours: '10:00 – 16:00 · 20:00 – 23:00' },
+    { day: 'Viernes',   hours: '10:00 – 23:00' },
+    { day: 'Sábado',    hours: '10:00 – 23:00' },
+    { day: 'Domingo',   hours: '10:00 – 23:00' },
+  ],
+  hoursShort: 'Lun-Dom · 10:00 – 23:00 (Mar cerrado)',
+  social: {
+    instagram:  'https://www.instagram.com/dakitos.madrid/',
+    tiktok:     'https://www.tiktok.com/@dakitos.madrid',
+    ubereats:   'https://www.ubereats.com/es/store/dakitos/3l8KJUE5RXiD5LyB95ZykA',
+    googleMaps: 'https://maps.google.com/?q=Calle+de+las+Higueras+59+Madrid',
+    whatsapp:   'https://wa.me/34672201133',
+  },
+  rating: {
+    score: 4.9,
+    count: 1228,
+    platform: 'Google',
+  },
+  priceRange: '€€',
+  cuisine: ['Venezolana', 'Latinoamericana', 'Sudamericana'],
+  features: [
+    'Para llevar',
+    'A domicilio',
+    'Reservas',
+    'Opciones vegetarianas',
+    'Tarjeta aceptada',
+    'Terraza',
+  ],
+} as const;

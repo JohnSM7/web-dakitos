@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#fcc94b"/>
+      <stop offset="60%"  stop-color="#f5b724"/>
+      <stop offset="100%" stop-color="#c98610"/>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="46" fill="url(#g)"/>
+  <circle cx="50" cy="50" r="38" fill="none" stroke="#fffdf7" stroke-width="1.5" stroke-dasharray="2 4"/>
+  <text x="50" y="64" text-anchor="middle"
+        font-family="Georgia, serif"
+        font-style="italic"
+        font-weight="700"
+        font-size="44"
+        fill="#fffdf7">D</text>
+</svg>

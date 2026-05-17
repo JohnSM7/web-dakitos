@@ -1,0 +1,32 @@
+---
+import BaseLayout    from '../layouts/BaseLayout.astro';
+import Navbar        from '../components/Navbar.astro';
+import Hero          from '../components/Hero.astro';
+import About         from '../components/About.astro';
+import Specialties   from '../components/Specialties.astro';
+import Menu          from '../components/Menu.astro';
+import Gallery       from '../components/Gallery.astro';
+import Testimonials  from '../components/Testimonials.astro';
+import Locations     from '../components/Locations.astro';
+import CTA           from '../components/CTA.astro';
+import Contact       from '../components/Contact.astro';
+import Footer        from '../components/Footer.astro';
+
+const title = 'Dakitos · Auténtica comida venezolana en Madrid | Cachapas, Arepas y Pabellón';
+const description = 'Dakitos es el restaurante venezolano referente en Madrid (Latina). Cachapas, arepas, empanadas, tequeños y pabellón criollo elaborados al momento. 4,9★ en Google. Reserva tu mesa.';
+---
+<BaseLayout title={title} description={description}>
+  <Navbar />
+  <main id="main">
+    <Hero />
+    <About />
+    <Specialties />
+    <Menu />
+    <Gallery />
+    <Locations />
+    <Testimonials />
+    <CTA />
+    <Contact />
+  </main>
+  <Footer />
+</BaseLayout>

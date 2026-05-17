@@ -1,0 +1,64 @@
+---
+import { testimonials } from '../data/testimonials';
+import { business } from '../data/business';
+---
+<section id="opiniones" class="relative py-16 sm:py-24 lg:py-32 bg-cream-100 overflow-hidden">
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-16" data-reveal>
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-dakitos-500 text-ink-900 text-sm font-bold mb-4">
+        <span>★</span> Lo que dicen de nosotros
+      </div>
+      <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-ink-900 mb-4">
+        Más de
+        <span class="text-gradient-gold italic">{business.rating.count.toLocaleString('es-ES')} sonrisas</span>
+      </h2>
+      <div class="flex items-center justify-center gap-3 mb-6">
+        <div class="flex items-center gap-0.5" aria-label={`${business.rating.score} de 5 estrellas`}>
+          {[1,2,3,4,5].map(() => (
+            <svg class="w-6 h-6 text-dakitos-500 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M9.05 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.366-2.445a1 1 0 00-1.176 0L5.65 17.022c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L1.667 8.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69L8.65 2.927z"/>
+            </svg>
+          ))}
+        </div>
+        <span class="font-display text-3xl font-bold text-ink-900">{business.rating.score}</span>
+        <span class="text-ink-800">en Google</span>
+      </div>
+      <p class="text-lg text-ink-800">
+        Nuestra mayor satisfacción es ver cómo nuestros clientes vuelven una y otra vez.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {testimonials.map((t, i) => (
+        <article class="group relative bg-cream-50 rounded-3xl p-7 border-2 border-dakitos-200 shadow-soft hover:shadow-glow hover:border-dakitos-400 hover:-translate-y-2 transition-all duration-500"
+                 data-reveal data-reveal-delay={`${(i % 3) * 100}`}>
+          <svg class="absolute top-5 right-5 w-10 h-10 text-dakitos-300" fill="currentColor" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M9.352 4C4.456 7.456 1 13.12 1 19.36 1 24.832 4.184 28 8.92 28c3.872 0 6.808-2.92 6.808-6.696 0-3.776-2.6-6.456-6.04-6.456-.696 0-1.624.072-1.84.192.696-3.392 4.04-7.456 7.504-9.496zm17.96 0c-4.896 3.456-8.352 9.12-8.352 15.36 0 5.472 3.184 8.64 7.92 8.64 3.872 0 6.808-2.92 6.808-6.696 0-3.776-2.6-6.456-6.04-6.456-.696 0-1.624.072-1.84.192.696-3.392 4.04-7.456 7.504-9.496z"/>
+          </svg>
+
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-dakitos-400 to-dakitos-600 flex items-center justify-center font-display text-xl font-bold text-cream-50 shadow-md">
+              {t.initial}
+            </div>
+            <div>
+              <h3 class="font-bold text-ink-900 leading-tight">{t.name}</h3>
+              <p class="text-xs text-ink-700">{t.date} · {t.source}</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-0.5 mb-3" aria-label={`${t.rating} de 5 estrellas`}>
+            {Array(t.rating).fill(0).map(() => (
+              <svg class="w-4 h-4 text-dakitos-500 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M9.05 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.366-2.445a1 1 0 00-1.176 0L5.65 17.022c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L1.667 8.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69L8.65 2.927z"/>
+              </svg>
+            ))}
+          </div>
+
+          <blockquote class="text-ink-800 leading-relaxed">
+            "{t.text}"
+          </blockquote>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

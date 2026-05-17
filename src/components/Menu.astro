@@ -1,0 +1,101 @@
+---
+import { menu } from '../data/menu';
+import { business } from '../data/business';
+---
+<section id="menu" class="relative py-16 sm:py-24 lg:py-32 bg-gradient-to-b from-cream-50 to-cream-100 text-ink-900 overflow-hidden">
+  <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-dakitos-500 to-transparent"></div>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-16" data-reveal>
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-dakitos-500 text-ink-900 text-sm font-bold mb-4">
+        <span>★</span> Nuestra carta
+      </div>
+      <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-ink-900 mb-4">
+        Una explosión de
+        <span class="text-gradient-gold italic">sabor criollo</span>
+      </h2>
+      <p class="text-lg text-ink-800">
+        Recetas tradicionales venezolanas, ingredientes frescos y mucho amor en cada plato. Todo elaborado al momento.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-14" role="tablist" aria-label="Categorías del menú">
+      {menu.map((cat, i) => (
+        <button type="button"
+                class={`menu-tab inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${i === 0 ? 'bg-ink-900 text-cream-50 shadow-lg' : 'bg-cream-50 text-ink-900 hover:bg-dakitos-100 border-2 border-dakitos-200'}`}
+                data-tab={cat.id}
+                role="tab"
+                aria-selected={i === 0 ? 'true' : 'false'}
+                aria-controls={`panel-${cat.id}`}>
+          <span aria-hidden="true">{cat.icon}</span> {cat.name}
+        </button>
+      ))}
+    </div>
+
+    {menu.map((cat, i) => (
+      <div id={`panel-${cat.id}`}
+           class={`menu-panel ${i === 0 ? 'block' : 'hidden'}`}
+           data-panel={cat.id}
+           role="tabpanel"
+           aria-labelledby={`tab-${cat.id}`}>
+        <div class="text-center mb-10" data-reveal>
+          <p class="font-script text-2xl text-dakitos-600 mb-1">{cat.icon} {cat.name}</p>
+          <p class="text-ink-800">{cat.description}</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-x-12 gap-y-6 max-w-5xl mx-auto">
+          {cat.dishes.map((dish, j) => (
+            <article class="group relative bg-cream-50 rounded-2xl p-5 border-2 border-dakitos-100 hover:border-dakitos-400 hover:shadow-soft transition-all duration-300" data-reveal data-reveal-delay={`${Math.min(j * 60, 400)}`}>
+              <div class="flex items-baseline justify-between gap-3 mb-2">
+                <h3 class="font-display text-lg sm:text-xl font-bold text-ink-900 leading-tight">
+                  {dish.name}
+                  {dish.popular && (
+                    <span class="ml-2 inline-block align-middle text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-venezuela-red text-white">
+                      Top
+                    </span>
+                  )}
+                  {dish.vegetarian && (
+                    <span class="ml-1 inline-block align-middle text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-600 text-white">
+                      Veg
+                    </span>
+                  )}
+                </h3>
+                <span class="font-display text-xl font-bold text-dakitos-700 whitespace-nowrap">{dish.price}</span>
+              </div>
+              <p class="text-sm text-ink-700 leading-relaxed">{dish.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    ))}
+
+    <div class="mt-16 text-center" data-reveal>
+      <p class="text-ink-800 mb-5 text-lg">¿No puedes venir hoy? Lo llevamos hasta tu casa.</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href={business.social.ubereats} target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Pedir por Uber Eats
+        </a>
+        <a href={`tel:${business.phone.replace(/\s/g, '')}`} class="btn-ghost">
+          Llamar al {business.phoneFormatted}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.menu-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      document.querySelectorAll<HTMLButtonElement>('.menu-tab').forEach(t => {
+        const active = t.dataset.tab === target;
+        t.className = `menu-tab inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${active ? 'bg-ink-900 text-cream-50 shadow-lg' : 'bg-cream-50 text-ink-900 hover:bg-dakitos-100 border-2 border-dakitos-200'}`;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      document.querySelectorAll<HTMLElement>('.menu-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.dataset.panel !== target);
+        panel.classList.toggle('block',  panel.dataset.panel === target);
+      });
+    });
+  });
+</script>

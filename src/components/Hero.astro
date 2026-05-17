@@ -1,0 +1,164 @@
+---
+import { business } from '../data/business';
+---
+<section id="inicio" class="relative min-h-[100svh] flex flex-col overflow-hidden bg-ink-900">
+  <div class="absolute inset-0" aria-hidden="true">
+    <img src="/images/cachapa.jpg"
+         alt=""
+         class="absolute inset-0 w-full h-full object-cover scale-110 animate-slow-pan opacity-50"
+         loading="eager"
+         fetchpriority="high" />
+    <div class="absolute inset-0 bg-gradient-to-b from-ink-900/85 via-ink-900/75 to-ink-900"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink-900/90 via-ink-900/60 to-ink-900/40"></div>
+  </div>
+
+  <div class="absolute inset-0 confetti-bg opacity-40 pointer-events-none" aria-hidden="true"></div>
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute top-20 left-10 w-48 sm:w-72 h-48 sm:h-72 bg-dakitos-400/30 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute bottom-20 right-10 w-64 sm:w-96 h-64 sm:h-96 bg-venezuela-red/20 rounded-full blur-3xl animate-float" style="animation-delay: 2s"></div>
+  </div>
+
+  <div class="relative z-10 flex-1 flex items-center mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 pb-6 sm:pb-12">
+    <div class="grid lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-12 items-center w-full">
+      <div class="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
+        <div class="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-2 rounded-full bg-ink-900/70 border border-dakitos-500/40 backdrop-blur-sm mb-3 sm:mb-6 animate-fade-in" data-reveal>
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+          </span>
+          <span class="text-[11px] sm:text-sm font-semibold text-cream-50">Abierto ahora · Latina, Madrid</span>
+        </div>
+
+        <h1 class="font-display text-4xl xs:text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[0.95] tracking-tight text-cream-50 mb-3 sm:mb-6" data-reveal data-reveal-delay="100">
+          El verdadero
+          <span class="block italic font-medium text-cream-100">
+            sabor de
+          </span>
+          <span class="block text-gradient-gold">
+            Venezuela
+          </span>
+          <span class="block text-base xs:text-lg sm:text-2xl lg:text-3xl xl:text-4xl font-script text-dakitos-300 mt-1 sm:mt-3 not-italic font-normal">
+            en el corazón de Madrid
+          </span>
+        </h1>
+
+        <p class="hidden sm:block text-base sm:text-lg lg:text-xl text-cream-100 max-w-2xl mx-auto lg:mx-0 mb-6 sm:mb-8 lg:mb-10 leading-relaxed" data-reveal data-reveal-delay="200">
+          Cachapas esponjosas, arepas recién hechas, empanadas crujientes y el pabellón criollo más auténtico.
+          <span class="text-dakitos-300 font-semibold">Sabor criollo, elaborado al momento.</span>
+        </p>
+
+        <div class="flex flex-wrap justify-center lg:justify-start gap-2.5 sm:gap-4 mb-4 sm:mb-10" data-reveal data-reveal-delay="300">
+          <a href="#menu" class="btn-primary text-sm sm:text-base">
+            Ver nuestro menú
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+          </a>
+          <a href="#reserva" class="inline-flex items-center justify-center gap-2 px-5 py-3 sm:px-7 sm:py-3.5 rounded-full text-sm sm:text-base font-semibold border-2 border-cream-50 text-cream-50 hover:bg-cream-50 hover:text-ink-900 transition-all duration-300">
+            Reservar mesa
+          </a>
+        </div>
+
+        <div class="hidden sm:flex flex-wrap justify-center lg:justify-start items-center gap-5 sm:gap-8" data-reveal data-reveal-delay="400">
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-0.5" aria-label={`${business.rating.score} de 5 estrellas`}>
+              {[1,2,3,4,5].map(() => (
+                <svg class="w-4 sm:w-5 h-4 sm:h-5 text-dakitos-300 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M9.05 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.366-2.445a1 1 0 00-1.176 0L5.65 17.022c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L1.667 8.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69L8.65 2.927z"/>
+                </svg>
+              ))}
+            </div>
+            <div class="text-cream-50">
+              <div class="font-bold text-lg leading-none">{business.rating.score}</div>
+              <div class="text-xs text-cream-100/80">{business.rating.count.toLocaleString('es-ES')} reseñas</div>
+            </div>
+          </div>
+          <div class="h-10 w-px bg-cream-50/30"></div>
+          <div class="text-cream-50">
+            <div class="font-bold text-lg leading-none">100%</div>
+            <div class="text-xs text-cream-100/80">Recetas auténticas</div>
+          </div>
+          <div class="h-10 w-px bg-cream-50/30 hidden md:block"></div>
+          <div class="text-cream-50 hidden md:block">
+            <div class="font-bold text-lg leading-none">10+</div>
+            <div class="text-xs text-cream-100/80">Años de sabor</div>
+          </div>
+        </div>
+
+        <div class="sm:hidden flex items-center justify-center gap-2 text-sm text-cream-100" data-reveal data-reveal-delay="400">
+          <div class="flex items-center gap-0.5" aria-hidden="true">
+            {[1,2,3,4,5].map(() => (
+              <svg class="w-3.5 h-3.5 text-dakitos-300 fill-current" viewBox="0 0 20 20">
+                <path d="M9.05 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.366-2.445a1 1 0 00-1.176 0L5.65 17.022c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L1.667 8.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69L8.65 2.927z"/>
+              </svg>
+            ))}
+          </div>
+          <span class="font-bold">{business.rating.score}</span>
+          <span class="text-cream-100/70">· +{business.rating.count.toLocaleString('es-ES')} reseñas Google</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 relative order-1 lg:order-2" data-reveal data-reveal-delay="300">
+        <div class="relative aspect-square w-36 xs:w-44 sm:w-64 lg:w-full max-w-md mx-auto">
+          <div class="absolute inset-0 bg-gradient-radial from-dakitos-300/40 via-dakitos-400/10 to-transparent rounded-full blur-2xl animate-shimmer" style="background-size:200% 200%"></div>
+
+          <div class="absolute inset-0 rounded-full bg-ink-900/70 backdrop-blur-sm border-2 border-dakitos-400/40 animate-pulse-glow"></div>
+          <div class="absolute inset-2 sm:inset-3 dotted-ring animate-spin-slow opacity-90"></div>
+          <div class="absolute inset-6 sm:inset-8 rounded-full border border-dashed border-dakitos-300/30 animate-spin-rev"></div>
+
+          <div class="relative h-full w-full flex items-center justify-center p-6 sm:p-10 animate-float-lg">
+            <img src="/dakitos-logo.png"
+                 alt={`${business.name} - ${business.tagline}`}
+                 width="500" height="500"
+                 fetchpriority="high"
+                 class="relative w-[80%] h-[80%] object-contain drop-shadow-2xl" />
+          </div>
+
+          <div class="hidden sm:flex absolute -top-3 -right-3 sm:-top-4 sm:-right-4 bg-ink-900/90 backdrop-blur-md border border-dakitos-500/40 rounded-2xl px-3 py-2 sm:px-4 sm:py-3 shadow-soft animate-bounce-slow items-center gap-2" style="animation-delay: 0.5s">
+            <span class="text-xl sm:text-2xl">🌽</span>
+            <div>
+              <div class="text-[10px] sm:text-xs text-cream-100/80">Especialidad</div>
+              <div class="font-bold text-cream-50 text-xs sm:text-sm">Cachapas</div>
+            </div>
+          </div>
+          <div class="hidden sm:flex absolute -bottom-3 -left-3 sm:-bottom-4 sm:-left-4 bg-ink-900/90 backdrop-blur-md border border-dakitos-500/40 rounded-2xl px-3 py-2 sm:px-4 sm:py-3 shadow-soft animate-bounce-slow items-center gap-2" style="animation-delay: 1.5s">
+            <span class="text-xl sm:text-2xl">🇻🇪</span>
+            <div>
+              <div class="text-[10px] sm:text-xs text-cream-100/80">100%</div>
+              <div class="font-bold text-cream-50 text-xs sm:text-sm">Venezolano</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#nosotros" class="relative z-10 mx-auto mb-2 sm:mb-3 text-cream-50/80 hover:text-cream-50 transition-colors group" aria-label="Bajar al siguiente apartado">
+    <div class="flex flex-col items-center gap-1">
+      <span class="text-[10px] sm:text-xs uppercase tracking-widest font-semibold">Descubre</span>
+      <svg class="w-4 h-4 sm:w-5 sm:h-5 animate-bounce group-hover:text-dakitos-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+      </svg>
+    </div>
+  </a>
+
+  <div class="relative z-10 bg-ink-900/85 backdrop-blur-sm text-dakitos-200 border-y border-dakitos-500/30 h-14 sm:h-16 flex items-center overflow-hidden">
+    <div class="marquee w-full">
+      <div class="marquee-track flex gap-6 sm:gap-10 whitespace-nowrap w-max items-center">
+        {Array(2).fill(0).map(() => (
+          <div class="flex items-center gap-6 sm:gap-10 px-3 sm:px-5">
+            <span class="font-script text-lg sm:text-2xl">Cachapas</span><span class="text-dakitos-500 text-xs">●</span>
+            <span class="font-script text-lg sm:text-2xl">Arepas</span><span class="text-dakitos-500 text-xs">●</span>
+            <span class="font-script text-lg sm:text-2xl">Empanadas</span><span class="text-dakitos-500 text-xs">●</span>
+            <span class="font-script text-lg sm:text-2xl">Tequeños</span><span class="text-dakitos-500 text-xs">●</span>
+            <span class="font-script text-lg sm:text-2xl">Pabellón Criollo</span><span class="text-dakitos-500 text-xs">●</span>
+            <span class="font-script text-lg sm:text-2xl">Patacón</span><span class="text-dakitos-500 text-xs">●</span>
+            <span class="font-script text-lg sm:text-2xl">Maracuyá natural</span><span class="text-dakitos-500 text-xs">●</span>
+            <span class="font-script text-lg sm:text-2xl">Sancocho</span><span class="text-dakitos-500 text-xs">●</span>
+            <span class="font-script text-lg sm:text-2xl">Papelón con limón</span><span class="text-dakitos-500 text-xs">●</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Página no encontrada · Dakitos"
+            description="La página que buscas no existe. Vuelve al inicio y descubre el auténtico sabor venezolano de Dakitos."
+            noindex={true}>
+  <main class="min-h-screen flex items-center justify-center food-canvas px-4 py-24 text-center">
+    <div>
+      <img src="/dakitos-logo.png" width="120" height="120" alt="Dakitos logo" class="mx-auto mb-8 animate-float" />
+      <p class="font-script text-2xl text-dakitos-300 mb-2">Ups...</p>
+      <h1 class="font-display text-6xl sm:text-8xl font-bold text-cream-50 mb-4">404</h1>
+      <p class="text-xl text-cream-100/80 mb-10 max-w-md mx-auto">
+        Esta página se nos ha escapado como un tequeño caliente. Vuelve a la página principal para descubrir nuestros sabores.
+      </p>
+      <a href="/" class="btn-primary">Volver al inicio</a>
+    </div>
+  </main>
+</BaseLayout>

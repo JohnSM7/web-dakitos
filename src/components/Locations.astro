@@ -1,0 +1,114 @@
+---
+import { locations } from '../data/locations';
+---
+<section id="locales" class="relative py-16 sm:py-24 lg:py-32 bg-ink-900 text-cream-50 overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-gradient-radial from-dakitos-500/20 to-transparent blur-3xl"></div>
+    <div class="absolute inset-0 confetti-bg opacity-30"></div>
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16" data-reveal>
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-dakitos-500 text-ink-900 text-sm font-bold mb-4">
+        <span>📍</span> Nuestros locales
+      </div>
+      <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4">
+        3 rincones venezolanos en
+        <span class="text-gradient-gold italic">España</span>
+      </h2>
+      <p class="text-base sm:text-lg text-cream-100">
+        El mismo sabor criollo, la misma calidad, el mismo cariño.
+        Encuéntranos en Madrid (Lucero y Carabanchel) y en Petrer, Alicante.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {locations.map((loc, i) => (
+        <article class="group relative bg-ink-800 rounded-3xl overflow-hidden border border-dakitos-500/20 hover:border-dakitos-400/60 shadow-soft hover:shadow-glow transition-all duration-500 hover:-translate-y-2"
+                 data-reveal data-reveal-delay={`${i * 120}`}>
+          {loc.flagship && (
+            <div class="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-dakitos-500 text-ink-900 text-[10px] font-bold uppercase tracking-wider shadow-lg">
+              ★ Insignia
+            </div>
+          )}
+
+          <div class="relative h-44 sm:h-48 overflow-hidden">
+            <iframe
+              src={loc.embedUrl}
+              title={`Mapa de ${loc.name}`}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              class="absolute inset-0 w-full h-full grayscale-[60%] group-hover:grayscale-0 transition-all duration-700 scale-[1.15]"
+              allowfullscreen></iframe>
+            <div class={`absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/40 to-transparent`}></div>
+            <div class={`absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r ${loc.accent}`}></div>
+          </div>
+
+          <div class="relative p-6 sm:p-7">
+            <p class="font-script text-dakitos-300 text-base mb-1">{loc.region}</p>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-cream-50 mb-4 leading-tight">
+              {loc.name}
+            </h3>
+
+            <div class="space-y-3 mb-5 text-sm">
+              <div class="flex items-start gap-3">
+                <span class="w-5 h-5 mt-0.5 rounded-full bg-dakitos-500/20 text-dakitos-300 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C7.6 2 4 5.6 4 10c0 6 8 12 8 12s8-6 8-12c0-4.4-3.6-8-8-8zm0 10.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                </span>
+                <div>
+                  <p class="text-cream-100 leading-snug">{loc.address.street}</p>
+                  <p class="text-cream-100/70 leading-snug">{loc.address.postalCode} {loc.address.city}</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-5 h-5 mt-0.5 rounded-full bg-dakitos-500/20 text-dakitos-300 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5h-2v6l5 3 1-1.7-4-2.4z"/></svg>
+                </span>
+                <p class="text-cream-100">{loc.hours}</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-5 h-5 mt-0.5 rounded-full bg-dakitos-500/20 text-dakitos-300 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M20 15.5a12.6 12.6 0 0 1-3.95-.62 1.1 1.1 0 0 0-1.12.27l-2.2 2.2a16.6 16.6 0 0 1-7.08-7.07l2.2-2.21a1.1 1.1 0 0 0 .27-1.12A12.6 12.6 0 0 1 7.5 3a1.1 1.1 0 0 0-1.1-1.1H3a1.1 1.1 0 0 0-1.1 1.1A19.1 19.1 0 0 0 21 22.1a1.1 1.1 0 0 0 1.1-1.1V17.6a1.1 1.1 0 0 0-1.1-1.1z"/></svg>
+                </span>
+                <a href={`tel:${loc.phone.replace(/\s/g, '')}`} class="text-dakitos-300 hover:text-dakitos-200 font-bold transition">
+                  {loc.phoneFormatted}
+                </a>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              {loc.features.map(f => (
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-cream-50/5 border border-cream-50/10 text-cream-100 text-[11px] font-medium">
+                  {f}
+                </span>
+              ))}
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <a href={loc.mapsUrl} target="_blank" rel="noopener noreferrer"
+                 class="flex-1 inline-flex items-center justify-center gap-1 px-4 py-2 rounded-full bg-dakitos-500 text-ink-900 font-bold text-sm hover:bg-dakitos-400 transition">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C7.6 2 4 5.6 4 10c0 6 8 12 8 12s8-6 8-12c0-4.4-3.6-8-8-8z"/></svg>
+                Cómo llegar
+              </a>
+              {loc.orderUrl && (
+                <a href={loc.orderUrl} target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-full border-2 border-cream-50/30 text-cream-50 font-semibold text-sm hover:bg-cream-50 hover:text-ink-900 transition"
+                   aria-label={`Pedir online en ${loc.name}`}>
+                  Pedir
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-12 sm:mt-14 text-center" data-reveal>
+      <p class="text-cream-100/80 text-sm mb-2">¿Tienes un negocio?</p>
+      <p class="text-base sm:text-lg text-cream-100">
+        Si quieres traer el sabor de Dakitos a tu ciudad,
+        <a href="#contacto" class="text-dakitos-300 hover:text-dakitos-200 font-bold underline-offset-4 hover:underline">contáctanos</a>.
+      </p>
+    </div>
+  </div>
+</section>

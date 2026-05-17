@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#2a1d10"/>
+      <stop offset="100%" stop-color="#1a1208"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#c98610"/>
+      <stop offset="50%"  stop-color="#f5b724"/>
+      <stop offset="100%" stop-color="#ffe089"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="rgba(245,183,36,0.4)"/>
+      <stop offset="100%" stop-color="rgba(245,183,36,0)"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="900" cy="315" r="380" fill="url(#glow)"/>
+
+  <g opacity="0.18" font-size="90">
+    <text x="80"  y="160" fill="#f5b724">🌽</text>
+    <text x="1080" y="120" fill="#f5b724">🥟</text>
+    <text x="120"  y="540" fill="#f5b724">🥐</text>
+    <text x="1080" y="540" fill="#f5b724">🌶️</text>
+  </g>
+
+  <g transform="translate(80, 100)">
+    <text font-family="Georgia, serif" font-style="italic" fill="#fffdf7" font-weight="700" font-size="84">
+      <tspan x="0" y="100">El verdadero sabor de</tspan>
+      <tspan x="0" y="200" fill="url(#gold)" font-size="120">Venezuela</tspan>
+      <tspan x="0" y="280" font-family="cursive" font-size="48" fill="#fcc94b">en el corazón de Madrid</tspan>
+    </text>
+
+    <text x="0" y="370" font-family="Inter, sans-serif" fill="#fdf6e3" font-size="28" opacity="0.85">
+      Cachapas · Arepas · Empanadas · Pabellón Criollo · Tequeños
+    </text>
+
+    <g transform="translate(0, 420)">
+      <rect x="0"   y="0" width="180" height="50" rx="25" fill="url(#gold)"/>
+      <text x="90" y="33" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="22" fill="#1a1208">★ 4.9 Google</text>
+      <rect x="200" y="0" width="240" height="50" rx="25" fill="none" stroke="#fcc94b" stroke-width="2"/>
+      <text x="320" y="33" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="22" fill="#fcc94b">Latina · Madrid</text>
+    </g>
+  </g>
+
+  <g transform="translate(900, 315)">
+    <circle r="220" fill="none" stroke="#f5b724" stroke-width="3" stroke-dasharray="4 8" opacity="0.8"/>
+    <circle r="190" fill="#fffdf7" opacity="0.95"/>
+    <text font-family="Georgia, serif" font-style="italic" font-weight="700" fill="url(#gold)" text-anchor="middle">
+      <tspan x="0" y="-10" font-size="120">Dakitos</tspan>
+      <tspan x="0" y="40"  font-size="28" fill="#7a4f12" font-style="normal" font-family="Inter, sans-serif" font-weight="500">Café · Bar</tspan>
+      <tspan x="0" y="90"  font-size="22" fill="#fffdf7" font-style="normal" font-family="Inter, sans-serif" font-weight="700">RESTAURANTE</tspan>
+    </text>
+    <rect x="-90" y="65" width="180" height="40" rx="20" fill="#f5b724"/>
+    <text x="0" y="93" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="22" fill="#1a1208">RESTAURANTE</text>
+  </g>
+</svg>

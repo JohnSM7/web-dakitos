@@ -1,0 +1,14 @@
+{
+  "name": "Dakitos - Auténtica comida venezolana en Madrid",
+  "short_name": "Dakitos",
+  "description": "Restaurante venezolano en Madrid. Cachapas, arepas, empanadas y pabellón criollo.",
+  "lang": "es-ES",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffdf7",
+  "theme_color": "#f5b724",
+  "icons": [
+    { "src": "/dakitos-logo-square.jpg", "sizes": "192x192", "type": "image/jpeg" },
+    { "src": "/dakitos-logo-square.jpg", "sizes": "512x512", "type": "image/jpeg" }
+  ]
+}

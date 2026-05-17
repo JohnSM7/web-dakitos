@@ -1,0 +1,91 @@
+---
+import { business } from '../data/business';
+import { locations } from '../data/locations';
+const year = new Date().getFullYear();
+---
+<footer class="relative bg-ink-900 text-cream-100 py-16 border-t border-dakitos-500/20">
+  <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-dakitos-500/50 to-transparent"></div>
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-20 h-20 rounded-full bg-ink-900 border-2 border-dakitos-500/40 flex items-center justify-center shadow-glow shrink-0">
+            <img src="/dakitos-logo.png" alt={`${business.name}`} width="64" height="64" class="w-16 h-16 object-contain" />
+          </div>
+          <span class="font-display text-3xl font-bold text-cream-50">{business.name}</span>
+        </div>
+        <p class="text-cream-100 leading-relaxed max-w-md mb-6">
+          {business.description}
+        </p>
+        <div class="flex items-center gap-3">
+          <a href={business.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+             class="w-10 h-10 rounded-full bg-cream-50/10 hover:bg-dakitos-500 hover:text-ink-900 flex items-center justify-center transition text-cream-50">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.71 3.71 0 0 1-1.38-.9 3.71 3.71 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 7.37a4.63 4.63 0 1 0 0 9.26 4.63 4.63 0 0 0 0-9.26zm0 7.63a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm5.9-7.82a1.08 1.08 0 1 1-2.16 0 1.08 1.08 0 0 1 2.16 0z"/>
+            </svg>
+          </a>
+          <a href={business.social.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok"
+             class="w-10 h-10 rounded-full bg-cream-50/10 hover:bg-dakitos-500 hover:text-ink-900 flex items-center justify-center transition text-cream-50">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.6 6.4a5.6 5.6 0 0 1-3.4-1.2 5.4 5.4 0 0 1-1.4-2H11v12.6a2.4 2.4 0 1 1-2.4-2.4c.3 0 .5 0 .8.1V10a5.6 5.6 0 1 0 4.8 5.6V9.5a8.2 8.2 0 0 0 5 1.7V8.4c-.2 0-.4 0-.6-.1z"/>
+            </svg>
+          </a>
+          <a href={business.social.googleMaps} target="_blank" rel="noopener noreferrer" aria-label="Google Maps"
+             class="w-10 h-10 rounded-full bg-cream-50/10 hover:bg-dakitos-500 hover:text-ink-900 flex items-center justify-center transition text-cream-50">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C7.6 2 4 5.6 4 10c0 6 8 12 8 12s8-6 8-12c0-4.4-3.6-8-8-8zm0 10.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+            </svg>
+          </a>
+          <a href={business.social.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+             class="w-10 h-10 rounded-full bg-cream-50/10 hover:bg-emerald-500 hover:text-white flex items-center justify-center transition text-cream-50">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.5-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.2-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2.1 3.3 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.3-.7.3-1.2.2-1.4-.1-.2-.3-.2-.6-.3zM12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-bold text-cream-50 mb-4">Nuestros locales</h3>
+        <ul class="space-y-3 text-sm">
+          {locations.map(loc => (
+            <li>
+              <p class="font-bold text-dakitos-300">{loc.name}</p>
+              <p class="text-cream-100/80 text-xs leading-snug">
+                {loc.address.street}, {loc.address.postalCode} {loc.address.city}
+              </p>
+              <a href={`tel:${loc.phone.replace(/\s/g, '')}`} class="text-cream-100 hover:text-dakitos-300 text-xs transition">
+                {loc.phoneFormatted}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-lg font-bold text-cream-50 mb-4">Enlaces</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#nosotros"  class="hover:text-dakitos-300 transition">Nosotros</a></li>
+          <li><a href="#menu"      class="hover:text-dakitos-300 transition">Menú completo</a></li>
+          <li><a href="#galeria"   class="hover:text-dakitos-300 transition">Galería</a></li>
+          <li><a href="#locales"   class="hover:text-dakitos-300 transition">Locales</a></li>
+          <li><a href="#opiniones" class="hover:text-dakitos-300 transition">Opiniones</a></li>
+          <li><a href="#contacto"  class="hover:text-dakitos-300 transition">Contacto y reservas</a></li>
+          <li><a href={business.social.ubereats} target="_blank" rel="noopener noreferrer" class="hover:text-dakitos-300 transition">Pedir online</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-cream-50/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-cream-100/80">
+      <p>© {year} {business.name}. Todos los derechos reservados.</p>
+      <p>
+        Powered by
+        <a href="https://www.tanesolutions.com" target="_blank" rel="noopener noreferrer"
+           class="font-bold text-dakitos-300 hover:text-dakitos-200 transition underline-offset-4 hover:underline">
+          Tane Solutions
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

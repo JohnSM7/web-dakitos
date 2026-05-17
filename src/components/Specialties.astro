@@ -1,0 +1,80 @@
+---
+const specialties = [
+  {
+    title: 'Cachapas',
+    subtitle: 'La estrella de la casa',
+    description: 'Tortillas dulces de maíz tierno recién hechas, rellenas de queso de mano que se derrite a tu primer mordisco.',
+    image: '/images/cachapa.jpg',
+    tag: '★ Top vendido',
+  },
+  {
+    title: 'Arepa Reina Pepiada',
+    subtitle: 'Un clásico nacional',
+    description: 'Pollo desmechado, aguacate maduro y mayonesa criolla. La receta original que conquistó al mundo.',
+    image: '/images/arepa-carne.jpg',
+    tag: 'Top en reseñas',
+  },
+  {
+    title: 'Pabellón Criollo',
+    subtitle: 'Plato nacional venezolano',
+    description: 'Arroz, caraotas negras, carne mechada y tajadas de plátano frito. La bandera de Venezuela en un plato.',
+    image: '/images/pabellon.jpg',
+    tag: 'Tradición pura',
+  },
+  {
+    title: 'Tequeños',
+    subtitle: 'El antojo perfecto',
+    description: 'Crujientes palitos de masa rellenos de queso blanco, fritos al momento. Imposible comer solo uno.',
+    image: '/images/tequenos.jpg',
+    tag: 'Para compartir',
+  },
+];
+---
+<section id="especialidades" class="relative py-16 sm:py-24 lg:py-32 bg-cream-50 overflow-hidden">
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-16" data-reveal>
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-dakitos-500 text-ink-900 text-sm font-bold mb-4">
+        <span>♥</span> Nuestras especialidades
+      </div>
+      <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-ink-900 mb-4">
+        Platos que
+        <span class="text-gradient-gold italic">enamoran</span>
+      </h2>
+      <p class="text-lg text-ink-800">
+        Los favoritos absolutos de nuestros clientes. Recetas que han hecho de Dakitos un imprescindible en Madrid.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {specialties.map((dish, i) => (
+        <article class="group relative bg-ink-900 rounded-3xl overflow-hidden shadow-soft hover:shadow-glow transition-all duration-500 hover:-translate-y-2"
+                 data-reveal data-reveal-delay={`${i * 100}`}>
+          <div class="relative aspect-[4/5] overflow-hidden">
+            <img src={dish.image}
+                 alt={`${dish.title} - ${dish.subtitle}`}
+                 width="600" height="750"
+                 loading="lazy"
+                 class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/60 to-ink-900/10"></div>
+            <div class="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-dakitos-500 text-ink-900 text-xs font-bold uppercase tracking-wide shadow-lg">
+              {dish.tag}
+            </div>
+            <div class="absolute inset-x-0 bottom-0 p-5">
+              <p class="font-script text-dakitos-300 text-base mb-1">{dish.subtitle}</p>
+              <h3 class="font-display text-2xl font-bold text-cream-50 leading-tight">{dish.title}</h3>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-cream-100 leading-relaxed text-sm">{dish.description}</p>
+            <a href="#menu" class="mt-4 inline-flex items-center gap-1 text-dakitos-300 hover:text-dakitos-200 font-semibold text-sm group/link">
+              Ver carta completa
+              <svg class="w-4 h-4 transition-transform group-hover/link:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
